@@ -1,0 +1,8 @@
+id: rehab_coach
+name: Rehab Coach
+name[zh]: 康复训练督导
+version: 0.1.0
+icon: icon.png
+author: PineaCAM POC
+desc: Side-view pose rehab coach with rep counting, form hints and optional cloud session summary
+desc[zh]: 侧面机位姿态计次与质量提醒，训练后可选云端小结（仅训练记录，不构成医疗建议）
