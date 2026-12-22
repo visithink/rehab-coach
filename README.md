@@ -10,6 +10,16 @@ PineaCAM（松果派，MaixCAM2，MaixPy 4.12.6）上的单文件应用：**侧�
 
 （以上为板端 640×480 实拍界面；截图时桌面无人体，所以画面显示「未检测到人」提示。）
 
+## 演示视频
+
+**[▶ docs/demo.mp4](docs/demo.mp4)** — 28 秒 · 1440×900 · 约 1.0 MB（H.264 / yuv420p，无音轨）
+
+板端真机 640×480 界面逐帧录制 + 字幕与阈值说明：片头 → 首页（3 个动作）→ 准备页（骨架叠加）→ 训练页（坐-站转移自动计次 1 → 2 → 3，显示膝角、状态、计数）→ 不适停止页 → 训练小结 → 片尾。
+
+> 如实说明：训练页与准备页的 17 个关键点由演示脚本按「坐 → 站 → 坐」时间线输入（示意，非真人拍摄；序列见 `tools/build_demo_probe.py` 的 `SIT_PTS` / `STAND_PTS`），画面底色为纯色。`measure()` 角度计算（坐下 88°、站直约 179°）、`RepEngine` 计次与质量标签、骨架叠加与全部界面渲染、提示音均为板上真实应用代码。本演示未配置个人 Key，小结页的「云端小结」停在未触发的初始状态。
+
+复现方式：`python -B tools/build_demo_probe.py` 生成 `tools/probe_rehab_demo.py`，用松果派开发包的 `skills/maixpy`（`cli.py run tools/probe_rehab_demo.py --debug-images`）上板运行，探针把每屏 canvas 存入该次 run 的 artifacts（stdout 的 `DEMO_FRAME` 行给出帧时间/状态/角度/计数），离线用 ffmpeg 合成 mp4。
+
 ## 功能要点
 
 - **3 个 v1 动作**：坐-站转移、坐位伸膝、肩前屈上举，各带起始 / 目标角度、目标保持时间、最短周期与质量标签。
@@ -28,7 +38,8 @@ PineaCAM（松果派，MaixCAM2，MaixPy 4.12.6）上的单文件应用：**侧�
 | `app.yaml` / `icon.png` | 应用清单与 110×110 图标 |
 | `install.py` | 电脑端 `check / selftest / install / set-key / clear-key` |
 | `test_local.py` | 离线测试（角度、状态机、会话、云端响应处理等，不连设备不联网） |
-| `docs/` | 板端界面截图 |
+| `tools/build_demo_probe.py` | 演示视频的板上记录探针生成器（脚本关键点输入，透明起见随仓库提供，不属于应用本体） |
+| `docs/` | 板端界面截图（`*.jpg`）与演示视频 `demo.mp4` |
 
 ## 电脑端
 
